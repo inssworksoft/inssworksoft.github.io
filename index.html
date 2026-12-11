@@ -612,5 +612,78 @@
         }
     })();
     </script>
+    <!-- 2. IP 국가(VPN 포함) + 브라우저 언어 이중 감지로 해외 접속 판별 및 자동 번역 -->
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'ko',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    function applyForeignMode(targetLang) {
+        if (window.__foreignModeApplied) return;
+        window.__foreignModeApplied = true;
+
+        const gameList = document.getElementById('game-list');
+        const manduCard = document.getElementById('manduball-card');
+        const items = Array.from(gameList.children);
+
+        // 만두볼 외 나머지 게임들은 전부 회색 처리 및 '- 한국 전용' 기재
+        items.forEach((item) => {
+            if (item.id !== 'manduball-card') {
+                item.classList.add('kr-only-dimmed');
+                const metaEl = item.querySelector('.game-meta');
+                if (metaEl && !metaEl.textContent.includes('한국 전용')) {
+                    metaEl.textContent = metaEl.textContent.trim() + ' - 한국 전용';
+                }
+            }
+        });
+
+        // 만두볼 카드만 최상단으로 이동
+        if (manduCard) {
+            gameList.insertBefore(manduCard, gameList.firstChild);
+        }
+
+        // 자동 번역 쿠키 설정 및 구글 번역 스크립트 로드
+        document.cookie = `googtrans=/ko/${targetLang}; path=/`;
+        const gtScript = document.createElement('script');
+        gtScript.type = 'text/javascript';
+        gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        document.body.appendChild(gtScript);
+    }
+
+    (function () {
+        const userLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
+        const browserTargetLang = userLang.startsWith('zh') ? userLang : userLang.split('-')[0];
+
+        // 국가 코드별 기본 번역 언어 매핑 (기기가 한국어여도 VPN 국가 언어로 번역)
+        const countryLangMap = {
+            JP: 'ja', CN: 'zh-CN', TW: 'zh-TW', HK: 'zh-TW',
+            ES: 'es', MX: 'es', FR: 'fr', DE: 'de', RU: 'ru',
+            VN: 'vi', TH: 'th', ID: 'id', PT: 'pt', BR: 'pt',
+            IT: 'it', SA: 'ar', AE: 'ar', IN: 'hi'
+        };
+
+        // 1차: 브라우저 언어가 한국어가 아니면 즉시 실행
+        if (!userLang.startsWith('ko')) {
+            applyForeignMode(browserTargetLang || 'en');
+            return;
+        }
+
+        // 2차: 브라우저 언어가 한국어여도 실제 IP 국가(VPN)가 KR이 아니면 해외 모드로 전환
+        fetch('https://api.country.is/')
+            .then((res) => res.json())
+            .then((data) => {
+                if (data && data.country && data.country !== 'KR') {
+                    const lang = countryLangMap[data.country] || 'en';
+                    applyForeignMode(lang);
+                }
+            })
+            .catch(() => {
+                // API 조회 실패 시(광고차단기 등) 기본 한국어 유지
+            });
+    })();
+    </script>
 </body>
 </html>
