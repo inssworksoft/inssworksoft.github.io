@@ -228,7 +228,7 @@
             color: #64748b !important;
         }
 
-        /* 만두볼 상하 2단 카드 전용 스타일 */
+        /* 만두배구 / ManduBall 상하 2단 카드 스타일 */
         .game-item-stacked {
             display: flex;
             align-items: center;
@@ -247,11 +247,38 @@
             gap: 7px;
         }
 
-        .stacked-top {
+        .stacked-main-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .stacked-main-row:active {
+            opacity: 0.85;
+        }
+
+        .stacked-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 11.5px;
+        }
+
+        .stacked-sub-row:active {
+            opacity: 0.75;
+        }
+
+        .sub-title-label {
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-right: 4px;
         }
 
         .global-store-link {
@@ -264,27 +291,6 @@
         .global-store-link:hover, .global-store-link:active {
             color: #ffffff;
             text-decoration: underline;
-        }
-
-        .stacked-bottom {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            text-decoration: none;
-            color: var(--text-sub);
-            font-size: 11.5px;
-        }
-
-        .stacked-bottom:active {
-            opacity: 0.75;
-        }
-
-        .kr-sub-title {
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-right: 4px;
         }
 
         .game-thumb {
@@ -466,26 +472,28 @@
                     <div class="item-arrow">›</div>
                 </a>
 
-                <!-- 게임 6: ManduBall(Eng) 상단 + 만두배구 하단 2단 구성 -->
+                <!-- 게임 6: 만두배구(위·크게) / ManduBall(아래·작게) -->
                 <div class="game-item-stacked" id="manduball-card">
-                    <img src="images/icon_6.jpg" alt="ManduBall" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="stacked-content">
-                        <!-- 상단: 글로벌 ManduBall(Eng) -->
-                        <div class="stacked-top" translate="no">
+                    <img src="images/icon_6.jpg" alt="만두배구" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                    <div class="stacked-content" id="mandu-stacked-content">
+                        <!-- 상단: 한글 만두배구 (크게) -->
+                        <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="stacked-main-row" id="mandu-kr-row">
                             <div class="game-info">
-                                <div class="game-title">ManduBall(Eng)</div>
-                                <div class="game-meta">
-                                    2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
-                                </div>
+                                <div class="game-title">만두배구</div>
+                                <div class="game-meta">2026 · 원스토어</div>
                             </div>
-                            <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
-                        </div>
-
-                        <!-- 하단: 국내 원스토어 만두배구 (작게 배치) -->
-                        <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="stacked-bottom">
-                            <span><span class="kr-sub-title">만두배구</span> 2026 · 원스토어</span>
-                            <span style="color:#475569; padding-right:4px;">›</span>
+                            <span class="item-arrow">›</span>
                         </a>
+
+                        <!-- 하단: 영문 ManduBall (작게) -->
+                        <div class="stacked-sub-row" id="mandu-en-row" translate="no">
+                            <span>
+                                <span class="sub-title-label">ManduBall</span> 2026 ·
+                                <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> /
+                                <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                            </span>
+                            <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" style="color:#475569; padding-right:4px; text-decoration:none;">›</a>
+                        </div>
                     </div>
                 </div>
 
@@ -582,6 +590,37 @@
         if (!isKorean) {
             const gameList = document.getElementById('game-list');
             const manduCard = document.getElementById('manduball-card');
+            const stackedContent = document.getElementById('mandu-stacked-content');
+            const krRow = document.getElementById('mandu-kr-row');
+            const enRow = document.getElementById('mandu-en-row');
+
+            // 해외 접속 시 카드 내부에서 ManduBall(Eng)을 위·크게, 만두배구를 아래·작게 전환
+            if (stackedContent && krRow && enRow) {
+                krRow.className = 'stacked-sub-row';
+                krRow.style.borderTop = 'none';
+                krRow.style.paddingTop = '0';
+                krRow.innerHTML = `
+                    <span><span class="sub-title-label">만두배구</span> 2026 · 원스토어</span>
+                    <span style="color:#475569; padding-right:4px;">›</span>
+                `;
+
+                enRow.className = 'stacked-main-row';
+                enRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
+                enRow.style.paddingTop = '6px';
+                enRow.innerHTML = `
+                    <div class="game-info">
+                        <div class="game-title">ManduBall(Eng)</div>
+                        <div class="game-meta">
+                            2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                        </div>
+                    </div>
+                    <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
+                `;
+
+                stackedContent.innerHTML = '';
+                stackedContent.appendChild(enRow);
+                stackedContent.appendChild(krRow);
+            }
 
             // 만두볼 외 나머지 게임 회색 처리 및 '- Korea Only' 표기
             Array.from(gameList.children).forEach((item) => {
