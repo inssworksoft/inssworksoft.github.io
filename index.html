@@ -228,8 +228,8 @@
             color: #64748b !important;
         }
 
-        /* 만두배구 분할 카드 전용 스타일 */
-        .game-item-split {
+        /* 만두볼 상하 2단 카드 전용 스타일 */
+        .game-item-stacked {
             display: flex;
             align-items: center;
             gap: 14px;
@@ -239,55 +239,19 @@
             padding: 12px 14px;
         }
 
-        .split-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-            color: inherit;
-            flex-shrink: 0;
-        }
-
-        .split-left:active {
-            opacity: 0.8;
-        }
-
-        .split-divider {
-            width: 1px;
-            height: 44px;
-            background-color: rgba(255, 255, 255, 0.25);
-            flex-shrink: 0;
-        }
-
-        .split-right {
+        .stacked-content {
             flex: 1;
             min-width: 0;
             display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .stacked-top {
+            display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-        }
-
-        .global-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-
-        .global-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-main);
-            white-space: nowrap;
-        }
-
-        .global-meta {
-            font-size: 11px;
-            color: var(--text-sub);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            gap: 8px;
         }
 
         .global-store-link {
@@ -300,6 +264,27 @@
         .global-store-link:hover, .global-store-link:active {
             color: #ffffff;
             text-decoration: underline;
+        }
+
+        .stacked-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 11.5px;
+        }
+
+        .stacked-bottom:active {
+            opacity: 0.75;
+        }
+
+        .kr-sub-title {
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-right: 4px;
         }
 
         .game-thumb {
@@ -481,29 +466,26 @@
                     <div class="item-arrow">›</div>
                 </a>
 
-                <!-- 게임 6: 만두배구 / ManduBall (해외 접속 시 최상단 배치 대상) -->
-                <div class="game-item-split" id="manduball-card">
-                    <!-- 좌측: 국내 원스토어 링크 -->
-                    <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="split-left">
-                        <img src="images/icon_6.jpg" alt="만두배구" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                        <div class="game-info">
-                            <div class="game-title">만두배구</div>
-                            <div class="game-meta">2026 · 원스토어</div>
-                        </div>
-                    </a>
-
-                    <!-- 세로 구분선 -->
-                    <div class="split-divider"></div>
-
-                    <!-- 우측: 글로벌 (ManduBall - Uptodown / APKPure) -->
-                    <div class="split-right" translate="no">
-                        <div class="global-info">
-                            <div class="global-title">ManduBall</div>
-                            <div class="global-meta">
-                                2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                <!-- 게임 6: ManduBall(Eng) 상단 + 만두배구 하단 2단 구성 -->
+                <div class="game-item-stacked" id="manduball-card">
+                    <img src="images/icon_6.jpg" alt="ManduBall" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                    <div class="stacked-content">
+                        <!-- 상단: 글로벌 ManduBall(Eng) -->
+                        <div class="stacked-top" translate="no">
+                            <div class="game-info">
+                                <div class="game-title">ManduBall(Eng)</div>
+                                <div class="game-meta">
+                                    2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                                </div>
                             </div>
+                            <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
                         </div>
-                        <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
+
+                        <!-- 하단: 국내 원스토어 만두배구 (작게 배치) -->
+                        <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="stacked-bottom">
+                            <span><span class="kr-sub-title">만두배구</span> 2026 · 원스토어</span>
+                            <span style="color:#475569; padding-right:4px;">›</span>
+                        </a>
                     </div>
                 </div>
 
@@ -579,7 +561,6 @@
             autoDisplay: false
         }, 'google_translate_element');
 
-        // 상단 소개글을 포함한 페이지 전체가 확실히 번역되도록 콤보박스 강제 트리거
         if (!isKorean) {
             let attempts = 0;
             const interval = setInterval(() => {
@@ -618,7 +599,7 @@
                 gameList.insertBefore(manduCard, gameList.firstChild);
             }
 
-            // 쿠키 설정(현재 도메인 및 루트 경로 모두 적용) 및 구글 번역 스크립트 로드
+            // 쿠키 설정 및 구글 번역 스크립트 로드
             document.cookie = `googtrans=/ko/${targetLang}; path=/`;
             document.cookie = `googtrans=/ko/${targetLang}; domain=.${location.hostname}; path=/`;
 
