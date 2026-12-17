@@ -29,7 +29,7 @@
             --border-color: #2a2f3d;
         }
 
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -438,7 +438,7 @@
                 <a href="onestore://common/product/0001011676" data-app-url="onestore://common/product/0001011676" data-web-url="https://onesto.re/0001011676" target="_blank" rel="noopener noreferrer" class="game-item">
                     <img src="images/icon_3.png" alt="BeatOne" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
                     <div class="game-info">
-                        <div class="game-title">비트원(BeatOne)</div>
+                        <div class="game-title">비트원</div>
                         <div class="game-meta">2026 · 원스토어</div>
                     </div>
                     <div class="item-arrow">›</div>
@@ -574,7 +574,7 @@
     })();
     </script>
 
-    <!-- 2. 기기 언어 감지 시 만두볼 최상단 배치 및 전체 자동 번역 -->
+    <!-- 2. 기기 언어 감지 시 영어 게임 상단 정렬 및 전체 자동 번역 -->
     <script>
     const rawLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
     const isKorean = rawLang.startsWith('ko');
@@ -607,6 +607,7 @@
         if (!isKorean) {
             const gameList = document.getElementById('game-list');
             const manduCard = document.getElementById('manduball-card');
+            const beatoneCard = document.getElementById('beatone-web-card');
             const stackedContent = document.getElementById('mandu-stacked-content');
             const krRow = document.getElementById('mandu-kr-row');
             const enRow = document.getElementById('mandu-en-row');
@@ -681,9 +682,12 @@
                 }
             });
 
-            // 만두볼 최상단 배치
-            if (manduCard) {
-                gameList.insertBefore(manduCard, gameList.firstChild);
+            // 해외 접속 시 영어 지원 게임 순 정렬: ManduBall(Eng) -> K-BeatOne(web) -> 나머지
+            if (gameList) {
+                const orderedTopCards = [manduCard, beatoneCard].filter(Boolean);
+                orderedTopCards.reverse().forEach((card) => {
+                    gameList.insertBefore(card, gameList.firstChild);
+                });
             }
 
             // 쿠키 설정 및 구글 번역 스크립트 로드
