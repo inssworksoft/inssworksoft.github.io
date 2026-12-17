@@ -29,7 +29,7 @@
             --border-color: #2a2f3d;
         }
 
-- {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -230,7 +230,7 @@
             color: #64748b !important;
         }
 
-        /* 만두배구 / ManduBall 상하 2단 카드 스타일 */
+        /* 상하 2단 카드 스타일 */
         .game-item-stacked {
             display: flex;
             align-items: center;
@@ -434,15 +434,29 @@
                     <div class="item-arrow">›</div>
                 </a>
 
-                <!-- 게임 3: BeatOne -->
-                <a href="onestore://common/product/0001011676" data-app-url="onestore://common/product/0001011676" data-web-url="https://onesto.re/0001011676" target="_blank" rel="noopener noreferrer" class="game-item">
+                <!-- 게임 3: 비트원(위·크게) / K-BeatOne(아래·작게) -->
+                <div class="game-item-stacked" id="beatone-app-card">
                     <img src="images/icon_3.png" alt="BeatOne" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">비트원</div>
-                        <div class="game-meta">2026 · 원스토어</div>
+                    <div class="stacked-content" id="beatone-app-stacked-content">
+                        <!-- 상단: 한글 비트원 (크게) -->
+                        <a href="onestore://common/product/0001011676" data-app-url="onestore://common/product/0001011676" data-web-url="https://onesto.re/0001011676" target="_blank" rel="noopener noreferrer" class="stacked-main-row" id="beatone-app-kr-row">
+                            <div class="game-info">
+                                <div class="game-title">비트원</div>
+                                <div class="game-meta">2026 · 원스토어</div>
+                            </div>
+                            <span class="item-arrow">›</span>
+                        </a>
+
+                        <!-- 하단: 영문 K-BeatOne (작게) -->
+                        <div class="stacked-sub-row" id="beatone-app-en-row" translate="no">
+                            <span>
+                                <span class="sub-title-label">K-BeatOne</span><br> 2026 ·
+                                <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                            </span>
+                            <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" style="color:#475569; padding-right:4px; text-decoration:none;">›</a>
+                        </div>
                     </div>
-                    <div class="item-arrow">›</div>
-                </a>
+                </div>
 
                 <!-- 게임 3-추가: 비트원 web(위·크게) / K-BeatOne(web)(아래·작게) -->
                 <div class="game-item-stacked" id="beatone-web-card">
@@ -607,7 +621,8 @@
         if (!isKorean) {
             const gameList = document.getElementById('game-list');
             const manduCard = document.getElementById('manduball-card');
-            const beatoneCard = document.getElementById('beatone-web-card');
+            const beatoneWebCard = document.getElementById('beatone-web-card');
+            const beatoneAppCard = document.getElementById('beatone-app-card');
             const stackedContent = document.getElementById('mandu-stacked-content');
             const krRow = document.getElementById('mandu-kr-row');
             const enRow = document.getElementById('mandu-en-row');
@@ -629,7 +644,7 @@
                     <div class="game-info">
                         <div class="game-title">ManduBall(Eng)</div>
                         <div class="game-meta">
-                            2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a> / <a href="https://playgama.ai/play/a7i7wzk3p3qwfd" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
+                            2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a> / <a href="https://playgama.com/game/a7i7wzk3p3qwfd" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
                         </div>
                     </div>
                     <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
@@ -638,6 +653,37 @@
                 stackedContent.innerHTML = '';
                 stackedContent.appendChild(enRow);
                 stackedContent.appendChild(krRow);
+            }
+
+            // 해외 접속 시 비트원(앱) 카드 내부에서 K-BeatOne(Eng)을 위·크게, 비트원을 아래·작게 전환
+            const beatoneAppContent = document.getElementById('beatone-app-stacked-content');
+            const beatoneAppKrRow = document.getElementById('beatone-app-kr-row');
+            const beatoneAppEnRow = document.getElementById('beatone-app-en-row');
+            if (beatoneAppContent && beatoneAppKrRow && beatoneAppEnRow) {
+                beatoneAppKrRow.className = 'stacked-sub-row';
+                beatoneAppKrRow.style.borderTop = 'none';
+                beatoneAppKrRow.style.paddingTop = '0';
+                beatoneAppKrRow.innerHTML = `
+                    <span><span class="sub-title-label">비트원</span> 2026 · 원스토어</span>
+                    <span style="color:#475569; padding-right:4px;">›</span>
+                `;
+
+                beatoneAppEnRow.className = 'stacked-main-row';
+                beatoneAppEnRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
+                beatoneAppEnRow.style.paddingTop = '6px';
+                beatoneAppEnRow.innerHTML = `
+                    <div class="game-info">
+                        <div class="game-title">K-BeatOne</div>
+                        <div class="game-meta">
+                            2026 · <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
+                        </div>
+                    </div>
+                    <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
+                `;
+
+                beatoneAppContent.innerHTML = '';
+                beatoneAppContent.appendChild(beatoneAppEnRow);
+                beatoneAppContent.appendChild(beatoneAppKrRow);
             }
 
             // 해외 접속 시 비트원 web 카드 내부에서 K-BeatOne(web)을 위·크게, 비트원 web을 아래·작게 전환
@@ -671,9 +717,10 @@
                 beatoneContent.appendChild(beatoneKrRow);
             }
 
-            // 만두볼·비트원 web 외 나머지 게임 회색 처리 및 '- Korea Only' 표기
+            // 영문 지원 카드 외 나머지 게임 회색 처리 및 '- Korea Only' 표기
+            const globalCardIds = ['manduball-card', 'beatone-web-card', 'beatone-app-card'];
             Array.from(gameList.children).forEach((item) => {
-                if (item.id !== 'manduball-card' && item.id !== 'beatone-web-card') {
+                if (!globalCardIds.includes(item.id)) {
                     item.classList.add('kr-only-dimmed');
                     const metaEl = item.querySelector('.game-meta');
                     if (metaEl) {
@@ -682,9 +729,9 @@
                 }
             });
 
-            // 해외 접속 시 영어 지원 게임 순 정렬: ManduBall(Eng) -> K-BeatOne(web) -> 나머지
+            // 해외 접속 시 영어 지원 게임 순 정렬: ManduBall(Eng) -> K-BeatOne(web) -> K-BeatOne(Eng) -> 나머지
             if (gameList) {
-                const orderedTopCards = [manduCard, beatoneCard].filter(Boolean);
+                const orderedTopCards = [manduCard, beatoneWebCard, beatoneAppCard].filter(Boolean);
                 orderedTopCards.reverse().forEach((card) => {
                     gameList.insertBefore(card, gameList.firstChild);
                 });
