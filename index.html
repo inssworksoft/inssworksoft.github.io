@@ -367,6 +367,22 @@
             transform: translateY(-2px);
         }
 
+        /* 네이버 블로그 아이콘 */
+        .naver-social-btn span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            background: #03c75a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
         /* 푸터 */
         footer {
             margin-top: auto;
@@ -539,13 +555,24 @@
                 </a>
             </section>
 
-            <!-- 3. 소셜 미디어 링크 -->
-            <section class="social-links">
+            <!-- 3. 접속 언어별 소셜 미디어 링크 -->
+            <section class="social-links" id="social-links-ko" aria-label="한국어 접속 소셜 링크">
                 <a href="https://www.threads.net/@inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Threads">
                     <i class="fa-brands fa-threads"></i>
                 </a>
                 <a href="https://www.instagram.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
                     <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://m.blog.naver.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn naver-social-btn" aria-label="Naver Blog">
+                    <span>N</span>
+                </a>
+            </section>
+            <section class="social-links" id="social-links-global" aria-label="International social links" style="display:none;">
+                <a href="https://www.reddit.com/user/inssworksoft/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Reddit">
+                    <i class="fa-brands fa-reddit-alien"></i>
+                </a>
+                <a href="https://www.facebook.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
                 </a>
             </section>
         </main>
@@ -593,6 +620,14 @@
     const rawLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
     const isKorean = rawLang.startsWith('ko');
     const targetLang = rawLang.startsWith('zh') ? rawLang : rawLang.split('-')[0];
+
+    // 접속 기기 언어에 따라 하단 소셜 링크 전환
+    const koreanSocialLinks = document.getElementById('social-links-ko');
+    const globalSocialLinks = document.getElementById('social-links-global');
+    if (koreanSocialLinks && globalSocialLinks) {
+        koreanSocialLinks.style.display = isKorean ? 'flex' : 'none';
+        globalSocialLinks.style.display = isKorean ? 'none' : 'flex';
+    }
 
     function googleTranslateElementInit() {
         new google.translate.TranslateElement({
