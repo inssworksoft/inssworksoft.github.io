@@ -200,11 +200,11 @@
             color: #4ade80;
         }
 
-        /* 3분할 섹션 선택 버튼 */
+        /* 4분할 섹션 선택 버튼 */
         .section-nav {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
         }
 
         .section-nav-btn {
@@ -212,8 +212,8 @@
             border: 1px solid var(--border-color);
             color: var(--text-sub);
             border-radius: 12px;
-            padding: 11px 6px;
-            font-size: 12px;
+            padding: 11px 4px;
+            font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -461,11 +461,12 @@
                 </div>
             </section>
 
-            <!-- 3분할 섹션 선택 버튼 (기본: 원스토어 / Web / App Stores | 해외: Web / App Stores / 원스토어) -->
+            <!-- 4분할 섹션 선택 버튼 (기본: 원스토어 / Web / App Stores / 제작중 | 해외: Web / App Stores / 원스토어 / 제작중) -->
             <nav class="section-nav" id="section-nav" aria-label="스토어 섹션 선택">
                 <button type="button" class="section-nav-btn active" data-target="section-onestore" data-order-ko="1" data-order-global="3">원스토어</button>
                 <button type="button" class="section-nav-btn" data-target="section-webgame" data-order-ko="2" data-order-global="1" translate="no">Web</button>
                 <button type="button" class="section-nav-btn" data-target="section-globalstore" data-order-ko="3" data-order-global="2" translate="no">App Stores</button>
+                <button type="button" class="section-nav-btn" data-target="section-wip" data-order-ko="4" data-order-global="4">제작중</button>
             </nav>
 
             <!-- 2. 스토어별 게임 목록 -->
@@ -610,8 +611,8 @@
                     </div>
                 </div>
 
-                <!-- 제작중 (항상 맨 끝 노출) -->
-                <div class="store-section" id="section-wip" data-order-ko="99" data-order-global="99">
+                <!-- 제작중 -->
+                <div class="store-section" id="section-wip" data-order-ko="4" data-order-global="4">
                     <div class="section-heading">제작중</div>
                     <div class="game-list">
                         <div class="game-item disabled">
@@ -744,20 +745,15 @@
         const attrName = isKorean ? 'data-order-ko' : 'data-order-global';
         const container = document.getElementById('store-sections');
         const navContainer = document.getElementById('section-nav');
-        const filterableIds = ['section-onestore', 'section-webgame', 'section-globalstore'];
 
         function showSection(targetId) {
             if (!container) return;
             container.querySelectorAll('.store-section').forEach((sec) => {
-                if (sec.id === 'section-wip') {
-                    sec.classList.remove('hidden-section');
-                    return;
-                }
                 sec.classList.toggle('hidden-section', sec.id !== targetId);
             });
         }
 
-        // 3분할 버튼 순서 정렬 및 클릭 시 해당 섹션만 표시
+        // 4분할 버튼 순서 정렬 및 클릭 시 해당 섹션만 표시
         if (navContainer) {
             const buttons = Array.from(navContainer.querySelectorAll('.section-nav-btn'));
             buttons.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
@@ -776,19 +772,10 @@
             });
         }
 
-        // 섹션 순서 정렬 (제작중은 항상 맨 끝)
+        // 섹션 순서 정렬
         if (container) {
             const sections = Array.from(container.querySelectorAll('.store-section'));
-            sections.sort((a, b) => {
-                if (a.id === 'section-wip') return 1;
-                if (b.id === 'section-wip') return -1;
-                const aIdx = filterableIds.indexOf(a.id);
-                const bIdx = filterableIds.indexOf(b.id);
-                if (!isKorean) {
-                    return Number(a.getAttribute('data-order-global')) - Number(b.getAttribute('data-order-global'));
-                }
-                return aIdx - bIdx;
-            });
+            sections.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
             sections.forEach((sec) => container.appendChild(sec));
         }
 
