@@ -35,6 +35,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Noto Sans KR', sans-serif;
             background-color: #08090c;
@@ -139,7 +143,7 @@
             padding: 24px 20px 40px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
             flex: 1;
         }
 
@@ -196,6 +200,35 @@
             color: #4ade80;
         }
 
+        /* 3분할 섹션 선택 버튼 */
+        .section-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .section-nav-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            border-radius: 12px;
+            padding: 11px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .section-nav-btn.active,
+        .section-nav-btn:hover {
+            color: #fff;
+            border-color: var(--accent);
+            background: rgba(255, 59, 92, 0.16);
+        }
+
         /* 스토어 구분 섹션 */
         .store-sections {
             display: flex;
@@ -207,6 +240,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            scroll-margin-top: 76px;
         }
 
         .section-heading {
@@ -257,7 +291,11 @@
             background-color: var(--card-bg);
         }
 
-        /* 해외 접속 시 한국 전용 게임 글자 회색 처리 */
+        /* 해외 접속 시 원스토어(KR) 게임 흑백 처리 및 텍스트 회색화 */
+        .kr-only-dimmed {
+            filter: grayscale(100%);
+            opacity: 0.72;
+        }
         .kr-only-dimmed .game-title,
         .kr-only-dimmed .game-meta {
             color: #64748b !important;
@@ -419,6 +457,13 @@
                 </div>
             </section>
 
+            <!-- 3분할 섹션 선택 버튼 (기본: 원스토어 / Web / App Stores | 해외: Web / App Stores / 원스토어) -->
+            <nav class="section-nav" id="section-nav" aria-label="스토어 섹션 선택">
+                <button type="button" class="section-nav-btn active" data-target="section-onestore" data-order-ko="1" data-order-global="3">원스토어</button>
+                <button type="button" class="section-nav-btn" data-target="section-webgame" data-order-ko="2" data-order-global="1" translate="no">Web</button>
+                <button type="button" class="section-nav-btn" data-target="section-globalstore" data-order-ko="3" data-order-global="2" translate="no">App Stores</button>
+            </nav>
+
             <!-- 2. 스토어별 게임 목록 -->
             <section class="store-sections" id="store-sections">
                 <!-- 원스토어 (KR) -->
@@ -448,6 +493,16 @@
                             <div class="game-info">
                                 <div class="game-title">비트원</div>
                                 <div class="game-meta">2026 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+
+                        <!-- 복구: 비트원 바로 아래 기존 비트원 web -->
+                        <a href="onestore://common/search/beatone web" data-app-url="onestore://common/search/beatone web" data-web-notice="원스토어로 접속시에만 해당 게임페이지가 나옵니다." class="game-item">
+                            <img src="images/icon_3_1.png" alt="비트원 web" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">비트원 web</div>
+                                <div class="game-meta">2026 · 원스토어 앱 내 실행</div>
                             </div>
                             <div class="item-arrow">›</div>
                         </a>
@@ -645,7 +700,7 @@
     })();
     </script>
 
-    <!-- 2. 기기 언어 감지 시 섹션 정렬(해외: Web Games -> Global App Stores -> 원스토어 -> 제작중) 및 자동 번역 -->
+    <!-- 2. 기기 언어 감지 시 버튼/섹션 정렬(해외: Web -> App Stores -> 원스토어) 및 자동 번역 -->
     <script>
     const rawLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
     const isKorean = rawLang.startsWith('ko');
@@ -682,15 +737,36 @@
     }
 
     (function () {
-        const container = document.getElementById('store-sections');
-        if (!container) return;
-
-        const sections = Array.from(container.querySelectorAll('.store-section'));
         const attrName = isKorean ? 'data-order-ko' : 'data-order-global';
 
-        sections.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
-        sections.forEach((sec) => container.appendChild(sec));
+        // 3분할 버튼 순서 정렬 및 클릭 이동/활성화
+        const navContainer = document.getElementById('section-nav');
+        if (navContainer) {
+            const buttons = Array.from(navContainer.querySelectorAll('.section-nav-btn'));
+            buttons.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === 0);
+                navContainer.appendChild(btn);
+                btn.addEventListener('click', () => {
+                    buttons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const target = document.getElementById(btn.getAttribute('data-target'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
 
+        // 섹션 순서 정렬
+        const container = document.getElementById('store-sections');
+        if (container) {
+            const sections = Array.from(container.querySelectorAll('.store-section'));
+            sections.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
+            sections.forEach((sec) => container.appendChild(sec));
+        }
+
+        // 해외 접속 시 원스토어(KR) 흑백 처리 + '- Korea Only' 유지 + 자동 번역
         if (!isKorean) {
             const onestoreSection = document.getElementById('section-onestore');
             if (onestoreSection) {
