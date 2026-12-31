@@ -378,6 +378,24 @@
             padding: 10px 0;
         }
 
+        .social-links-global {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .social-sub-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            letter-spacing: 0.3px;
+        }
+
         .social-btn {
             display: flex;
             align-items: center;
@@ -656,23 +674,39 @@
 
             <!-- 3. 접속 언어별 소셜 미디어 링크 -->
             <section class="social-links" id="social-links-ko" aria-label="한국어 접속 소셜 링크">
-                <a href="https://www.threads.net/@inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Threads">
-                    <i class="fa-brands fa-threads"></i>
-                </a>
-                <a href="https://www.instagram.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://m.blog.naver.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn naver-social-btn" aria-label="Naver Blog">
-                    <span>N</span>
-                </a>
+                <div class="social-row">
+                    <a href="https://www.threads.net/@inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Threads">
+                        <i class="fa-brands fa-threads"></i>
+                    </a>
+                    <a href="https://www.instagram.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://m.blog.naver.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn naver-social-btn" aria-label="Naver Blog">
+                        <span>N</span>
+                    </a>
+                </div>
             </section>
-            <section class="social-links" id="social-links-global" aria-label="International social links" style="display:none;">
-                <a href="https://www.reddit.com/user/inssworksoft/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Reddit">
-                    <i class="fa-brands fa-reddit-alien"></i>
-                </a>
-                <a href="https://www.facebook.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
+            <section class="social-links social-links-global" id="social-links-global" aria-label="International social links" style="display:none;">
+                <div class="social-row">
+                    <a href="https://www.reddit.com/user/inssworksoft/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Reddit">
+                        <i class="fa-brands fa-reddit-alien"></i>
+                    </a>
+                    <a href="https://www.facebook.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+                <div class="social-sub-label" translate="no">Korean language</div>
+                <div class="social-row">
+                    <a href="https://www.threads.net/@inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Threads">
+                        <i class="fa-brands fa-threads"></i>
+                    </a>
+                    <a href="https://www.instagram.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://m.blog.naver.com/inssworksoft" target="_blank" rel="noopener noreferrer" class="social-btn naver-social-btn" aria-label="Naver Blog">
+                        <span>N</span>
+                    </a>
+                </div>
             </section>
         </main>
 
