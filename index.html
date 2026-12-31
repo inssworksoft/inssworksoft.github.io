@@ -243,6 +243,10 @@
             scroll-margin-top: 76px;
         }
 
+        .store-section.hidden-section {
+            display: none;
+        }
+
         .section-heading {
             font-size: 13px;
             font-weight: 700;
@@ -606,8 +610,8 @@
                     </div>
                 </div>
 
-                <!-- 제작중 -->
-                <div class="store-section" id="section-wip" data-order-ko="4" data-order-global="4">
+                <!-- 제작중 (항상 맨 끝 노출) -->
+                <div class="store-section" id="section-wip" data-order-ko="99" data-order-global="99">
                     <div class="section-heading">제작중</div>
                     <div class="game-list">
                         <div class="game-item disabled">
@@ -700,7 +704,7 @@
     })();
     </script>
 
-    <!-- 2. 기기 언어 감지 시 버튼/섹션 정렬(해외: Web -> App Stores -> 원스토어) 및 자동 번역 -->
+    <!-- 2. 기기 언어 감지 시 버튼/섹션 정렬, 섹션 필터링 및 자동 번역 -->
     <script>
     const rawLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
     const isKorean = rawLang.startsWith('ko');
@@ -738,31 +742,53 @@
 
     (function () {
         const attrName = isKorean ? 'data-order-ko' : 'data-order-global';
-
-        // 3분할 버튼 순서 정렬 및 클릭 이동/활성화
+        const container = document.getElementById('store-sections');
         const navContainer = document.getElementById('section-nav');
+        const filterableIds = ['section-onestore', 'section-webgame', 'section-globalstore'];
+
+        function showSection(targetId) {
+            if (!container) return;
+            container.querySelectorAll('.store-section').forEach((sec) => {
+                if (sec.id === 'section-wip') {
+                    sec.classList.remove('hidden-section');
+                    return;
+                }
+                sec.classList.toggle('hidden-section', sec.id !== targetId);
+            });
+        }
+
+        // 3분할 버튼 순서 정렬 및 클릭 시 해당 섹션만 표시
         if (navContainer) {
             const buttons = Array.from(navContainer.querySelectorAll('.section-nav-btn'));
             buttons.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
             buttons.forEach((btn, idx) => {
-                btn.classList.toggle('active', idx === 0);
+                const isDefault = idx === 0;
+                btn.classList.toggle('active', isDefault);
                 navContainer.appendChild(btn);
+                if (isDefault) {
+                    showSection(btn.getAttribute('data-target'));
+                }
                 btn.addEventListener('click', () => {
                     buttons.forEach((b) => b.classList.remove('active'));
                     btn.classList.add('active');
-                    const target = document.getElementById(btn.getAttribute('data-target'));
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
+                    showSection(btn.getAttribute('data-target'));
                 });
             });
         }
 
-        // 섹션 순서 정렬
-        const container = document.getElementById('store-sections');
+        // 섹션 순서 정렬 (제작중은 항상 맨 끝)
         if (container) {
             const sections = Array.from(container.querySelectorAll('.store-section'));
-            sections.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
+            sections.sort((a, b) => {
+                if (a.id === 'section-wip') return 1;
+                if (b.id === 'section-wip') return -1;
+                const aIdx = filterableIds.indexOf(a.id);
+                const bIdx = filterableIds.indexOf(b.id);
+                if (!isKorean) {
+                    return Number(a.getAttribute('data-order-global')) - Number(b.getAttribute('data-order-global'));
+                }
+                return aIdx - bIdx;
+            });
             sections.forEach((sec) => container.appendChild(sec));
         }
 
