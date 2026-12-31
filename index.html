@@ -4,15 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>inssworksoft | 모바일 인디게임 개발사</title>
-    
 
-<meta name="description" content="심심한데 할 게임 없을 때 보라고 모아뒀지요. 만두배구, 멍냥팡, 비트원 등 inssworksoft 모바일 게임 모음.">
-<meta property="og:title" content="inssworksoft 게임 모음">
-<meta property="og:description" content="심심한데 할 게임 없을 때 보라고 모아뒀지요.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://inssworksoft.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://inssworksoft.github.io/images/og.png">
+    <meta name="description" content="심심한데 할 게임 없을 때 보라고 모아뒀지요. 만두배구, 멍냥팡, 비트원 등 inssworksoft 모바일 게임 모음.">
+    <meta property="og:title" content="inssworksoft 게임 모음">
+    <meta property="og:description" content="심심한데 할 게임 없을 때 보라고 모아뒀지요.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inssworksoft.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://inssworksoft.github.io/images/og.png">
 
     <!-- 구글 폰트 -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -140,7 +139,7 @@
             padding: 24px 20px 40px;
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 24px;
             flex: 1;
         }
 
@@ -197,11 +196,34 @@
             color: #4ade80;
         }
 
+        /* 스토어 구분 섹션 */
+        .store-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .store-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: 700;
+            color: #cbd5e1;
+            padding-left: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         /* 게임 리스트 */
         .game-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         /* 카드 터치 버튼 */
@@ -224,13 +246,6 @@
             background-color: #212532;
         }
 
-        /* 해외 접속 시 한국 전용 게임 글자 회색 처리 */
-        .kr-only-dimmed .game-title,
-        .kr-only-dimmed .game-meta {
-            color: #64748b !important;
-        }
-
-        /* 비활성화 카드 (등록대기중 등) */
         .game-item.disabled {
             cursor: default;
             opacity: 0.85;
@@ -242,74 +257,15 @@
             background-color: var(--card-bg);
         }
 
-        /* 상하 2단 카드 스타일 */
-        .game-item-stacked {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 12px 14px;
-        }
-
-        .stacked-content {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .stacked-main-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .stacked-main-row:active {
-            opacity: 0.85;
-        }
-
-        .stacked-sub-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            text-decoration: none;
-            color: var(--text-sub);
-            font-size: 11.5px;
-        }
-
-        .stacked-sub-row:active {
-            opacity: 0.75;
-        }
-
-        .sub-title-label {
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-right: 4px;
-        }
-
-        .global-store-link {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.15s;
-        }
-
-        .global-store-link:hover, .global-store-link:active {
-            color: #ffffff;
-            text-decoration: underline;
+        /* 해외 접속 시 한국 전용 게임 글자 회색 처리 */
+        .kr-only-dimmed .game-title,
+        .kr-only-dimmed .game-meta {
+            color: #64748b !important;
         }
 
         .game-thumb {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 12px;
             background: #2a2f3d;
             object-fit: cover;
@@ -341,11 +297,34 @@
             line-height: 1.4;
         }
 
+        .global-store-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .global-store-link:hover, .global-store-link:active {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
         .item-arrow {
             color: #475569;
             font-size: 16px;
             flex-shrink: 0;
             padding-right: 4px;
+            text-decoration: none;
+        }
+
+        .wip-tag {
+            font-size: 11px;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 4px 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* 소셜 미디어 링크 영역 */
@@ -379,21 +358,21 @@
             transform: translateY(-2px);
         }
 
-/* 네이버 블로그 아이콘 */
-.naver-social-btn span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-    border-radius: 5px;
-    background: transparent;
-    color: inherit;
-    font-family: Arial, sans-serif;
-    font-size: 19px;
-    font-weight: 900;
-    line-height: 1;
-}
+        /* 네이버 블로그 아이콘 */
+        .naver-social-btn span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            background: transparent;
+            color: inherit;
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1;
+        }
 
         /* 푸터 */
         footer {
@@ -427,7 +406,7 @@
         <main>
             <!-- 1. 회사 소개 및 비전 -->
             <section class="intro-card">
-                <span class="badge" translate="no">VISION 2026</span>
+                <span class="badge" translate="no">VISION 2027</span>
                 <h1 class="intro-title">
                     익숙한 재미 위에<br>
                     독창성을 더한 모바일 게임
@@ -440,141 +419,170 @@
                 </div>
             </section>
 
-            <!-- 2. 게임 리스트 -->
-            <section class="game-list" id="game-list">
-                <!-- 게임 1: 모자섞기게임 -->
-                <a href="onestore://common/product/0000747924" data-app-url="onestore://common/product/0000747924" data-web-url="https://onesto.re/0000747924" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_1.png" alt="모자섞기게임" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">모자섞기게임</div>
-                        <div class="game-meta">2026 리뉴얼 · 원스토어</div>
-                    </div>
-                    <div class="item-arrow">›</div>
-                </a>
+            <!-- 2. 스토어별 게임 목록 -->
+            <section class="store-sections" id="store-sections">
+                <!-- 원스토어 (KR) -->
+                <div class="store-section" id="section-onestore" data-order-ko="1" data-order-global="3">
+                    <div class="section-heading">원스토어 (KR)</div>
+                    <div class="game-list">
+                        <a href="onestore://common/product/0000747924" data-app-url="onestore://common/product/0000747924" data-web-url="https://onesto.re/0000747924" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_1.png" alt="모자섞기게임" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">모자섞기게임</div>
+                                <div class="game-meta">2026 리뉴얼 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
 
-                <!-- 게임 2: 전국퀴즈대회 -->
-                <a href="onestore://common/product/0001010454" data-app-url="onestore://common/product/0001010454" data-web-url="https://onesto.re/0001010454" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_2.png" alt="전국퀴즈대회" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">전국퀴즈대회</div>
-                        <div class="game-meta">2026 리뉴얼 · 원스토어</div>
-                    </div>
-                    <div class="item-arrow">›</div>
-                </a>
+                        <a href="onestore://common/product/0001010454" data-app-url="onestore://common/product/0001010454" data-web-url="https://onesto.re/0001010454" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_2.png" alt="전국퀴즈대회" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">전국퀴즈대회</div>
+                                <div class="game-meta">2026 리뉴얼 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
 
-                <!-- 게임 3: 비트원(위·크게) / K-BeatOne(아래·작게) -->
-                <div class="game-item-stacked" id="beatone-app-card">
-                    <img src="images/icon_3.png" alt="BeatOne" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="stacked-content" id="beatone-app-stacked-content">
-                        <!-- 상단: 한글 비트원 (크게) -->
-                        <a href="onestore://common/product/0001011676" data-app-url="onestore://common/product/0001011676" data-web-url="https://onesto.re/0001011676" target="_blank" rel="noopener noreferrer" class="stacked-main-row" id="beatone-app-kr-row">
+                        <a href="onestore://common/product/0001011676" data-app-url="onestore://common/product/0001011676" data-web-url="https://onesto.re/0001011676" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_3.png" alt="비트원" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
                             <div class="game-info">
                                 <div class="game-title">비트원</div>
                                 <div class="game-meta">2026 · 원스토어</div>
                             </div>
-                            <span class="item-arrow">›</span>
+                            <div class="item-arrow">›</div>
                         </a>
 
-                        <!-- 하단: 영문 K-BeatOne (작게) -->
-                        <div class="stacked-sub-row" id="beatone-app-en-row" translate="no">
-                            <span>
-                                <span class="sub-title-label">K-BeatOne</span><br> 2026 ·
-                                <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
-                            </span>
-                            <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" style="color:#475569; padding-right:4px; text-decoration:none;">›</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 게임 3-추가: 비트원 web(위·크게) / K-BeatOne(web)(아래·작게) -->
-                <div class="game-item-stacked" id="beatone-web-card">
-                    <img src="images/icon_3_1.png" alt="비트원 web" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="stacked-content" id="beatone-stacked-content">
-                        <!-- 상단: 한글 비트원 web (크게) -->
-                        <a href="onestore://common/search/beatone web" data-app-url="onestore://common/search/beatone web" data-web-notice="원스토어로 접속시에만 해당 게임페이지가 나옵니다." class="stacked-main-row" id="beatone-kr-row">
+                        <a href="onestore://common/product/0001011547" data-app-url="onestore://common/product/0001011547" data-web-url="https://onesto.re/0001011547" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_4.png" alt="디펜스말고공격" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
                             <div class="game-info">
-                                <div class="game-title">비트원 web</div>
-                                <div class="game-meta">2026 · 원스토어 앱 내 실행</div>
+                                <div class="game-title">디펜스말고공격</div>
+                                <div class="game-meta">2026 · 원스토어</div>
                             </div>
-                            <span class="item-arrow">›</span>
+                            <div class="item-arrow">›</div>
                         </a>
 
-                        <!-- 하단: 영문 K-BeatOne(web) (작게) -->
-                        <div class="stacked-sub-row" id="beatone-en-row" translate="no">
-                            <span>
-                                <span class="sub-title-label">K-BeatOne(web)</span><br> 2026 ·
-                                <a href="https://playgama.com/game/awzhqi5vk2u7mr" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
-                            </span>
-                            <a href="https://playgama.com/game/awzhqi5vk2u7mr" target="_blank" rel="noopener noreferrer" style="color:#475569; padding-right:4px; text-decoration:none;">›</a>
-                        </div>
-                    </div>
-                </div>
+                        <a href="onestore://common/product/0001012222" data-app-url="onestore://common/product/0001012222" data-web-url="https://onesto.re/0001012222" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_5.png" alt="멍냥팡" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">멍냥팡</div>
+                                <div class="game-meta">2026 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
 
-                <!-- 게임 4: 디펜스말고공격 -->
-                <a href="onestore://common/product/0001011547" data-app-url="onestore://common/product/0001011547" data-web-url="https://onesto.re/0001011547" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_4.png" alt="디펜스말고공격" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">디펜스말고공격</div>
-                        <div class="game-meta">2026 · 원스토어</div>
-                    </div>
-                    <div class="item-arrow">›</div>
-                </a>
-
-                <!-- 게임 5: 멍냥팡 -->
-                <a href="onestore://common/product/0001012222" data-app-url="onestore://common/product/0001012222" data-web-url="https://onesto.re/0001012222" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_5.png" alt="멍냥팡" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">멍냥팡</div>
-                        <div class="game-meta">2026 · 원스토어</div>
-                    </div>
-                    <div class="item-arrow">›</div>
-                </a>
-
-                <!-- 게임 6: 만두배구(위·크게) / ManduBall(아래·작게) -->
-                <div class="game-item-stacked" id="manduball-card">
-                    <img src="images/icon_6.jpg" alt="만두배구" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="stacked-content" id="mandu-stacked-content">
-                        <!-- 상단: 한글 만두배구 (크게) -->
-                        <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="stacked-main-row" id="mandu-kr-row">
+                        <a href="onestore://common/product/0001013280" data-app-url="onestore://common/product/0001013280" data-web-url="https://onesto.re/0001013280" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_6.jpg" alt="만두배구" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
                             <div class="game-info">
                                 <div class="game-title">만두배구</div>
                                 <div class="game-meta">2026 · 원스토어</div>
                             </div>
-                            <span class="item-arrow">›</span>
+                            <div class="item-arrow">›</div>
                         </a>
 
-                        <!-- 하단: 영문 ManduBall (작게) -->
-                        <div class="stacked-sub-row" id="mandu-en-row" translate="no">
-                            <span>
-                                <span class="sub-title-label">ManduBall</span><br> 2026 ·
-                                <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> /
-                                <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a> /
-                                <a href="https://playgama.ai/play/a7i7wzk3p3qwfd" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
-                            </span>
-                            <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" style="color:#475569; padding-right:4px; text-decoration:none;">›</a>
+                        <a href="onestore://common/product/0001013690" data-app-url="onestore://common/product/0001013690" data-web-url="https://onesto.re/0001013690" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_7.png" alt="블루투스 게임팩" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">블루투스 게임팩</div>
+                                <div class="game-meta">2026 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+
+                        <a href="onestore://common/product/0001015631" data-app-url="onestore://common/product/0001015631" data-web-url="https://onesto.re/0001015631" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_8.png" alt="라스트시그널" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">라스트시그널</div>
+                                <div class="game-meta">2026 · 원스토어</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 웹게임 (Playgama) -->
+                <div class="store-section" id="section-webgame" data-order-ko="2" data-order-global="1">
+                    <div class="section-heading" translate="no">Web Games (Playgama)</div>
+                    <div class="game-list">
+                        <a href="https://playgama.com/game/awzhqi5vk2u7mr" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_3_1.png" alt="K-BeatOne web" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title" translate="no">K-BeatOne(web)</div>
+                                <div class="game-meta" translate="no">2026 · Playgama</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+
+                        <a href="https://playgama.com/game/a7i7wzk3p3qwfd" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_6.jpg" alt="ManduBall web" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title" translate="no">ManduBall(web)</div>
+                                <div class="game-meta" translate="no">2026 · Playgama</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 해외앱스토어 (APKPure / Uptodown) -->
+                <div class="store-section" id="section-globalstore" data-order-ko="3" data-order-global="2">
+                    <div class="section-heading" translate="no">Global App Stores (APKPure / Uptodown)</div>
+                    <div class="game-list">
+                        <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="game-item">
+                            <img src="images/icon_3.png" alt="K-BeatOne" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title" translate="no">K-BeatOne</div>
+                                <div class="game-meta" translate="no">2026 · APKPure</div>
+                            </div>
+                            <div class="item-arrow">›</div>
+                        </a>
+
+                        <div class="game-item" style="cursor:default;">
+                            <img src="images/icon_6.jpg" alt="ManduBall" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title" translate="no">ManduBall</div>
+                                <div class="game-meta" translate="no">
+                                    2026 ·
+                                    <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a> /
+                                    <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a>
+                                </div>
+                            </div>
+                            <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="item-arrow">›</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- 게임 7: 블루투스 게임팩 -->
-                <a href="onestore://common/product/0001013690" data-app-url="onestore://common/product/0001013690" data-web-url="https://onesto.re/0001013690" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_7.png" alt="블루투스 게임팩" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">블루투스 게임팩</div>
-                        <div class="game-meta">2026 · 원스토어</div>
-                    </div>
-                    <div class="item-arrow">›</div>
-                </a>
+                <!-- 제작중 -->
+                <div class="store-section" id="section-wip" data-order-ko="4" data-order-global="4">
+                    <div class="section-heading">제작중</div>
+                    <div class="game-list">
+                        <div class="game-item disabled">
+                            <img src="images/icon_9.png" alt="노을빛인생" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">노을빛인생</div>
+                                <div class="game-meta">제작중 · 원스토어</div>
+                            </div>
+                            <div class="wip-tag">제작중</div>
+                        </div>
 
-                <!-- 게임 8: 라스트시그널 -->
-                <a href="onestore://common/product/0001015631" data-app-url="onestore://common/product/0001015631" data-web-url="https://onesto.re/0001015631" target="_blank" rel="noopener noreferrer" class="game-item">
-                    <img src="images/icon_8.png" alt="라스트시그널" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
-                    <div class="game-info">
-                        <div class="game-title">라스트시그널</div>
-                        <div class="game-meta">2026 · 원스토어</div>
+                        <div class="game-item disabled">
+                            <img src="images/icon_10.png" alt="페이퍼 아스널" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title">페이퍼 아스널</div>
+                                <div class="game-meta">제작중 · 원스토어</div>
+                            </div>
+                            <div class="wip-tag">제작중</div>
+                        </div>
+
+                        <div class="game-item disabled">
+                            <img src="images/icon_11.png" alt="Broom drift" class="game-thumb" onerror="this.src='https://via.placeholder.com/60/2a2f3d/ffffff?text=GAME'">
+                            <div class="game-info">
+                                <div class="game-title" translate="no">Broom drift</div>
+                                <div class="game-meta">제작중 · 출시 플랫폼 미정</div>
+                            </div>
+                            <div class="wip-tag">제작중</div>
+                        </div>
                     </div>
-                    <div class="item-arrow">›</div>
-                </a>
+                </div>
             </section>
 
             <!-- 3. 접속 언어별 소셜 미디어 링크 -->
@@ -601,7 +609,7 @@
 
         <!-- 푸터 -->
         <footer>
-            <p translate="no">© 2026 inssworksoft. All rights reserved.</p>
+            <p translate="no">© 2027 inssworksoft. All rights reserved.</p>
             <p translate="no">Designed for OneStore & Android Devices.</p>
         </footer>
     </div>
@@ -637,13 +645,12 @@
     })();
     </script>
 
-    <!-- 2. 기기 언어 감지 시 영어 게임 상단 정렬 및 전체 자동 번역 -->
+    <!-- 2. 기기 언어 감지 시 섹션 정렬(해외: Web Games -> Global App Stores -> 원스토어 -> 제작중) 및 자동 번역 -->
     <script>
     const rawLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
     const isKorean = rawLang.startsWith('ko');
     const targetLang = rawLang.startsWith('zh') ? rawLang : rawLang.split('-')[0];
 
-    // 접속 기기 언어에 따라 하단 소셜 링크 전환
     const koreanSocialLinks = document.getElementById('social-links-ko');
     const globalSocialLinks = document.getElementById('social-links-global');
     if (koreanSocialLinks && globalSocialLinks) {
@@ -675,126 +682,27 @@
     }
 
     (function () {
+        const container = document.getElementById('store-sections');
+        if (!container) return;
+
+        const sections = Array.from(container.querySelectorAll('.store-section'));
+        const attrName = isKorean ? 'data-order-ko' : 'data-order-global';
+
+        sections.sort((a, b) => Number(a.getAttribute(attrName)) - Number(b.getAttribute(attrName)));
+        sections.forEach((sec) => container.appendChild(sec));
+
         if (!isKorean) {
-            const gameList = document.getElementById('game-list');
-            const manduCard = document.getElementById('manduball-card');
-            const beatoneWebCard = document.getElementById('beatone-web-card');
-            const beatoneAppCard = document.getElementById('beatone-app-card');
-            const stackedContent = document.getElementById('mandu-stacked-content');
-            const krRow = document.getElementById('mandu-kr-row');
-            const enRow = document.getElementById('mandu-en-row');
-
-            // 해외 접속 시 카드 내부에서 ManduBall(Eng)을 위·크게, 만두배구를 아래·작게 전환
-            if (stackedContent && krRow && enRow) {
-                krRow.className = 'stacked-sub-row';
-                krRow.style.borderTop = 'none';
-                krRow.style.paddingTop = '0';
-                krRow.innerHTML = `
-                    <span><span class="sub-title-label">만두배구</span> 2026 · 원스토어</span>
-                    <span style="color:#475569; padding-right:4px;">›</span>
-                `;
-
-                enRow.className = 'stacked-main-row';
-                enRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
-                enRow.style.paddingTop = '6px';
-                enRow.innerHTML = `
-                    <div class="game-info">
-                        <div class="game-title">ManduBall(Eng)</div>
-                        <div class="game-meta">
-                            2026 · <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="global-store-link">Uptodown</a> / <a href="https://apkpure.com/p/com.insswork.manduvb" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a> / <a href="https://playgama.com/game/a7i7wzk3p3qwfd" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
-                        </div>
-                    </div>
-                    <a href="https://manduball.uptodown.com/android" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
-                `;
-
-                stackedContent.innerHTML = '';
-                stackedContent.appendChild(enRow);
-                stackedContent.appendChild(krRow);
-            }
-
-            // 해외 접속 시 비트원(앱) 카드 내부에서 K-BeatOne(Eng)을 위·크게, 비트원을 아래·작게 전환
-            const beatoneAppContent = document.getElementById('beatone-app-stacked-content');
-            const beatoneAppKrRow = document.getElementById('beatone-app-kr-row');
-            const beatoneAppEnRow = document.getElementById('beatone-app-en-row');
-            if (beatoneAppContent && beatoneAppKrRow && beatoneAppEnRow) {
-                beatoneAppKrRow.className = 'stacked-sub-row';
-                beatoneAppKrRow.style.borderTop = 'none';
-                beatoneAppKrRow.style.paddingTop = '0';
-                beatoneAppKrRow.innerHTML = `
-                    <span><span class="sub-title-label">비트원</span> 2026 · 원스토어</span>
-                    <span style="color:#475569; padding-right:4px;">›</span>
-                `;
-
-                beatoneAppEnRow.className = 'stacked-main-row';
-                beatoneAppEnRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
-                beatoneAppEnRow.style.paddingTop = '6px';
-                beatoneAppEnRow.innerHTML = `
-                    <div class="game-info">
-                        <div class="game-title">K-BeatOne</div>
-                        <div class="game-meta">
-                            2026 · <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="global-store-link">APKPure</a>
-                        </div>
-                    </div>
-                    <a href="https://apkpure.com/kr/k-beatone/com.insswork.beatone" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
-                `;
-
-                beatoneAppContent.innerHTML = '';
-                beatoneAppContent.appendChild(beatoneAppEnRow);
-                beatoneAppContent.appendChild(beatoneAppKrRow);
-            }
-
-            // 해외 접속 시 비트원 web 카드 내부에서 K-BeatOne(web)을 위·크게, 비트원 web을 아래·작게 전환
-            const beatoneContent = document.getElementById('beatone-stacked-content');
-            const beatoneKrRow = document.getElementById('beatone-kr-row');
-            const beatoneEnRow = document.getElementById('beatone-en-row');
-            if (beatoneContent && beatoneKrRow && beatoneEnRow) {
-                beatoneKrRow.className = 'stacked-sub-row';
-                beatoneKrRow.style.borderTop = 'none';
-                beatoneKrRow.style.paddingTop = '0';
-                beatoneKrRow.innerHTML = `
-                    <span><span class="sub-title-label">비트원 web</span> 2026 · 원스토어 앱 내 실행</span>
-                    <span style="color:#475569; padding-right:4px;">›</span>
-                `;
-
-                beatoneEnRow.className = 'stacked-main-row';
-                beatoneEnRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
-                beatoneEnRow.style.paddingTop = '6px';
-                beatoneEnRow.innerHTML = `
-                    <div class="game-info">
-                        <div class="game-title">K-BeatOne(web)</div>
-                        <div class="game-meta">
-                            2026 · <a href="https://playgama.com/game/awzhqi5vk2u7mr" target="_blank" rel="noopener noreferrer" class="global-store-link">Playgama</a>
-                        </div>
-                    </div>
-                    <a href="https://playgama.com/game/awzhqi5vk2u7mr" target="_blank" rel="noopener noreferrer" class="item-arrow" style="text-decoration:none;">›</a>
-                `;
-
-                beatoneContent.innerHTML = '';
-                beatoneContent.appendChild(beatoneEnRow);
-                beatoneContent.appendChild(beatoneKrRow);
-            }
-
-            // 영문 지원 카드 외 나머지 게임 회색 처리 및 '- Korea Only' 표기
-            const globalCardIds = ['manduball-card', 'beatone-web-card', 'beatone-app-card'];
-            Array.from(gameList.children).forEach((item) => {
-                if (!globalCardIds.includes(item.id)) {
+            const onestoreSection = document.getElementById('section-onestore');
+            if (onestoreSection) {
+                onestoreSection.querySelectorAll('.game-item').forEach((item) => {
                     item.classList.add('kr-only-dimmed');
                     const metaEl = item.querySelector('.game-meta');
-                    if (metaEl) {
+                    if (metaEl && !metaEl.textContent.includes('Korea Only')) {
                         metaEl.textContent = metaEl.textContent.trim() + ' - Korea Only';
                     }
-                }
-            });
-
-            // 해외 접속 시 영어 지원 게임 순 정렬: ManduBall(Eng) -> K-BeatOne(web) -> K-BeatOne(Eng) -> 나머지
-            if (gameList) {
-                const orderedTopCards = [manduCard, beatoneWebCard, beatoneAppCard].filter(Boolean);
-                orderedTopCards.reverse().forEach((card) => {
-                    gameList.insertBefore(card, gameList.firstChild);
                 });
             }
 
-            // 쿠키 설정 및 구글 번역 스크립트 로드
             document.cookie = `googtrans=/ko/${targetLang}; path=/`;
             document.cookie = `googtrans=/ko/${targetLang}; domain=.${location.hostname}; path=/`;
 
